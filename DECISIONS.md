@@ -31,3 +31,10 @@
 The development dependency pins nanocode-ts build-6d58e23 instead of a Git checkout. Its release includes JavaScript, declarations, and WebAssembly, so dependency installation does not compile the SDK.
 
 - 2026-11-18: Pin the immutable SDK `build-41b0f57` tarball and its resolver-generated integrity. Its agent/Python source epoch is `08a2d14ddcfedcd9fb0b08fffd200584cb09154e`; the independent shell pin is unchanged. Build and check the host before promoting or deploying this candidate.
+
+## 2026-12-06: Swarm, Live and Instant
+
+- `nds/swarm` adds server-renderable components for watching agent swarms, first for nanoversion's live UI: `Bar`, `Nav`, `Stats` and `Stat`, `Sparkline`, `Section`, `Stream`, `Land`, `More`, `Time`, `Repos` and `Repo`, `Rows` and `Row`, `Badge`, `Frame` (a code or diff container with `content-visibility: auto` and an intrinsic size from its line count) and `Empty`. Every live field carries `data-slot`, so a page renders on the server with React and updates on the client without React.
+- `nds/live` is that client runtime, with no React and no Zyzz runtime: `fill` and `stamp` write values into slots of a rendered row or a server-rendered `template`, `feed` coalesces pushed rows into one prepend per animation frame (bounded by `rowsMax`, the overflow shown as one `More` row, idle while the page is hidden), `series` keeps per-second counts, `spark` redraws a `Sparkline`, `ticker` refreshes `Time` and `connect` keeps a reconnecting WebSocket and sets `[data-live]`. `nds/format` helpers (`ago`, `plural`, `rate`, `sparkPath`) are shared by both sides so server and client print the same text.
+- `nds/instant` swaps a page root in place: it prefetches on hover (after `hoverMs`), pointerdown and touchstart, keeps `entriesMax` pages fresh for `freshMs`, asks for a fragment with `x-nds-fragment: 1` and runs the swap in a view transition unless reduced motion is set.
+- The `@pierre/highlights` peer range takes 0.6, the version `@pierre/diffs` 1.7 depends on. Checks: `npm run check:types`, `npm run build` (dist/Swarm.js.css is 14.0 KB, dist/Live.js 7.5 KB unminified).
