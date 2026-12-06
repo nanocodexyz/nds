@@ -55,6 +55,22 @@ export declare namespace Nav {
   }
 }
 
+export function Main(props: Main.Props) {
+  return <main {...styles.main()}>{props.children}</main>
+}
+
+export declare namespace Main {
+  type Props = { children?: ReactNode }
+}
+
+export function Toolbar(props: Toolbar.Props) {
+  return <div {...styles.toolbar()}>{props.children}</div>
+}
+
+export declare namespace Toolbar {
+  type Props = { children?: ReactNode }
+}
+
 export function Stats(props: Stats.Props) {
   return <dl {...styles.stats()}>{props.children}</dl>
 }
@@ -439,6 +455,28 @@ namespace styles {
       },
     },
     defaultVariants: { current: false },
+  })
+
+  export const main = style({
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 'md',
+    marginInline: 'auto !custom',
+    maxWidth: '140ch !custom',
+    paddingBottom: 'max(2rem, env(safe-area-inset-bottom)) !custom',
+    paddingInline: 'indent',
+    paddingTop: 'md',
+    width: '100% !custom',
+    '@media (min-width: 960px)': { paddingInline: 'gutter' },
+  })
+
+  export const toolbar = style({
+    alignItems: 'center',
+    columnGap: 'cell',
+    display: 'flex',
+    flexWrap: 'wrap',
+    minWidth: '0',
+    rowGap: 'xs',
   })
 
   export const stats = style({

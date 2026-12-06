@@ -11,6 +11,30 @@ type Entry = { at: number; page: Promise<Page | null> }
 export const fragmentHeader = 'x-nds-fragment'
 export const titleHeader = 'x-nds-title'
 
+function attachShadowTemplates(root: ParentNode): void {
+  for (const template of root.querySelectorAll('template[shadowrootmode]')) {
+    if (!(template instanceof HTMLTemplateElement)) continue
+    const host = template.parentElement
+    if (host === null) continue
+    const mode = template.getAttribute('shadowrootmode') === 'closed' ? 'closed' : 'open'
+    const shadow = host.shadowRoot ?? host.attachShadow({ mode })
+    shadow.replaceChildren(template.content)
+    template.remove()
+    attachShadowTemplates(shadow)
+  }
+}
+
+function replaceHtml(root: Element, html: string): void {
+  const holder = document.createElement('div')
+  if ('setHTMLUnsafe' in holder && typeof holder.setHTMLUnsafe === 'function') {
+    holder.setHTMLUnsafe(html)
+    root.replaceChildren(...holder.childNodes)
+    return
+  }
+  root.innerHTML = html
+  attachShadowTemplates(root)
+}
+
 export function instant(options: instant.Options): Instant {
   const cache = new Map<string, Entry>()
   let hover: ReturnType<typeof setTimeout> | null = null
@@ -82,7 +106,7 @@ export function instant(options: instant.Options): Instant {
       history.pushState({ scrollY: 0 }, '', href)
     }
     const swap = () => {
-      root.innerHTML = page.html
+      replaceHtml(root, page.html)
       document.title = page.title
       const hash = new URL(href, location.href).hash
       const target = hash === '' ? null : document.getElementById(decodeURIComponent(hash.slice(1)))

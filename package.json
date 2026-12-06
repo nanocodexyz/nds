@@ -35,6 +35,10 @@
       "default": "./dist/Clones.js"
     },
     "./fonts/CommitMono-VF.woff2": "./dist/fonts/CommitMono-VF.woff2",
+    "./format": {
+      "types": "./dist/Format.d.ts",
+      "default": "./dist/Format.js"
+    },
     "./highlight": {
       "types": "./dist/Highlight.d.ts",
       "default": "./dist/Highlight.js"
@@ -51,6 +55,7 @@
       "types": "./dist/Site.d.ts",
       "default": "./dist/Site.js"
     },
+    "./site.css": "./dist/Site.styles.js.css",
     "./skin": {
       "types": "./dist/Skin.d.ts",
       "default": "./dist/Skin.js"
@@ -59,6 +64,7 @@
       "types": "./dist/Swarm.d.ts",
       "default": "./dist/Swarm.js"
     },
+    "./swarm.css": "./dist/Swarm.js.css",
     "./themes": {
       "types": "./dist/Themes.d.ts",
       "default": "./dist/Themes.js"
